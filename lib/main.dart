@@ -1,20 +1,17 @@
-import 'dart:io';
-
-void main() {
-  try {
-    withdraw(600);
-  } catch (e) {
-    print(e);
-  }
+Future<void> main() async {
+  print("\nprocessing order...");
+  String preparedOrder = await prepareOrder();
+  print("\n" + preparedOrder);
+  String deliveredOrder = await deliverOrder();
+  print("\n" + deliveredOrder);
 }
 
-double withdraw(double amount) {
-  if (amount > 500) {
-    throw Exception("Invalid amount");
-  } else if (amount <= 0) {
-    throw Exception("Invalid amount");
-  } else {
-    print("Withdrawal successful: ${500 - amount}");
-    return 500 - amount;
-  }
+Future<String> prepareOrder() async {
+  await Future.delayed(Duration(seconds: 2));
+  return "Order prepared";
+}
+
+Future<String> deliverOrder() async {
+  await Future.delayed(Duration(seconds: 3));
+  return "Order delivered";
 }
